@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#121212" 
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- New Header Layout -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:layout_marginBottom="32dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CYBER BENCH"
+                android:textSize="36sp"
+                android:textStyle="bold"
+                android:textColor="#00EAFF"
+                android:fontFamily="monospace"
+                android:shadowColor="#7D7627"
+                android:shadowDx="0"
+                android:shadowDy="0"
+                android:shadowRadius="20"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ULTIMATE PC AUDIT"
+                android:textSize="14sp"
+                android:letterSpacing="0.3"
+                android:textColor="#FFFFFF"
+                android:fontFamily="monospace"
+                android:layout_marginTop="4dp"/>
+        </LinearLayout>
+
+        <!-- Tools Container -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="24dp">
+
+            <!-- Comparison Button -->
+            <Button
+                android:id="@+id/btnGoToCompare"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="VS Compare"
+                android:textColor="#00E3FD"
+                app:strokeColor="#00E3FD"
+                android:layout_marginEnd="8dp"
+                app:icon="@android:drawable/ic_menu_slideshow"
+                app:iconTint="#00E5FF"/>
+
+            <!-- NEW: Identity Selector Button -->
+            <Button
+                android:id="@+id/btnFindPerfectPc"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Find My PC"
+                android:textColor="#FFEB3B"
+                app:strokeColor="#FFEB3B"
+                android:layout_marginStart="8dp"
+                app:icon="@android:drawable/ic_menu_search"
+                app:iconTint="#FFEB3B"/>
+        </LinearLayout>
+
+        <!-- CPU Input -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilCpu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="CPU Model"
+            android:textColorHint="#BBBBBB"
+            app:boxStrokeColor="#00E5FF"
+            app:hintTextColor="#00E5FF"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+
+            <AutoCompleteTextView
+                android:id="@+id/autoCompleteCpu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text"
+                android:textColor="#FFFFFF"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilGpu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="GPU Model"
+            android:textColorHint="#BBBBBB"
+            app:boxStrokeColor="#00E5FF"
+            app:hintTextColor="#00E5FF"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+
+            <AutoCompleteTextView
+                android:id="@+id/autoCompleteGpu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text"
+                android:textColor="#FFFFFF"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="16dp">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilRam"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="RAM (GB)"
+                android:textColorHint="#BBBBBB"
+                app:boxStrokeColor="#00E5FF"
+                app:hintTextColor="#00E5FF"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etRam"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:textColor="#FFFFFF"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <Space
+                android:layout_width="16dp"
+                android:layout_height="wrap_content"/>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Storage Type"
+                android:textColorHint="#BBBBBB"
+                app:boxStrokeColor="#00E5FF"
+                app:hintTextColor="#00E5FF"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+
+                <AutoCompleteTextView
+                    android:id="@+id/spinnerStorage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    android:focusable="false"
+                    android:text="NVMe SSD"
+                    android:textColor="#FFFFFF"/>
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnAnalyze"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="RUN DIAGNOSTICS"
+            android:layout_marginTop="32dp"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="#00E5FF"
+            android:textColor="#000000"
+            app:cornerRadius="4dp"/>
+
+        <!-- Results Section -->
+        <LinearLayout
+            android:id="@+id/layoutResults"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:layout_marginTop="32dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="DIAGNOSTIC RESULTS"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Desktop -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Productivity Score"
+                android:textColor="#BBBBBB"
+                android:textStyle="bold"/>
+            <ProgressBar
+                android:id="@+id/progressDesktop"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:layout_marginTop="4dp"
+                android:max="100"
+                android:progressDrawable="@drawable/progress_gradient"/>
+            <TextView
+                android:id="@+id/tvDesktopScore"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="80%"
+                android:gravity="end"
+                android:textColor="#00E5FF"
+                android:textSize="14sp"/>
+
+            <!-- Gaming FPS Section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Gaming Performance (Est. FPS)"
+                android:textColor="#BBBBBB"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"/>
+            
+            <!-- FPS Grid -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+                
+                <!-- Cyberpunk -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:background="#1E1E1E"
+                    android:padding="8dp"
+                    android:layout_marginEnd="4dp">
+                    <TextView
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:text="Cyberpunk"
+                         android:textSize="10sp"
+                         android:textColor="#FFEB3B"/>
+                    <TextView
+                        android:id="@+id/tvFpsCyberpunk"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="60 FPS"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"/>
+                </LinearLayout>
+                
+                <!-- COD -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:background="#1E1E1E"
+                    android:padding="8dp"
+                    android:layout_marginEnd="4dp">
+                    <TextView
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:text="Call of Duty"
+                         android:textSize="10sp"
+                         android:textColor="#4CAF50"/>
+                    <TextView
+                        android:id="@+id/tvFpsCod"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="120 FPS"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"/>
+                </LinearLayout>
+
+                <!-- GTA V -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:background="#1E1E1E"
+                    android:padding="8dp">
+                    <TextView
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:text="GTA V"
+                         android:textSize="10sp"
+                         android:textColor="#2196F3"/>
+                    <TextView
+                        android:id="@+id/tvFpsGta"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="90 FPS"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- View All Games Button -->
+            <Button
+                android:id="@+id/btnViewAllGames"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="View All Game Benchmarks ▼"
+                android:textColor="#00E5FF"
+                android:layout_marginTop="4dp"/>
+
+            <!-- Editing -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Content Creation"
+                android:textColor="#BBBBBB"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"/>
+            <ProgressBar
+                android:id="@+id/progressEditing"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:layout_marginTop="4dp"
+                android:max="100"
+                android:progressDrawable="@drawable/progress_gradient"/>
+            <TextView
+                android:id="@+id/tvEditingScore"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Smooth 4K Editing"
+                android:gravity="end"
+                android:textColor="#00E5FF"
+                android:textSize="14sp"/>
+
+            <!-- Upgrade Suggestion -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                app:cardBackgroundColor="#1E1E1E"
+                app:strokeColor="#00E5FF"
+                app:strokeWidth="1dp"
+                app:cardCornerRadius="4dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⚠ UPGRADE ADVISORY"
+                        android:textStyle="bold"
+                        android:textColor="#FF5252"
+                        android:fontFamily="monospace"/>
+                    <TextView
+                        android:id="@+id/tvUpgradeSuggestion"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Upgrade RAM to 32GB."
+                        android:textColor="#FFFFFF"
+                        android:fontFamily="monospace"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            
+             <Button
+                android:id="@+id/btnSaveReport"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="EXPORT LOG"
+                android:textColor="#BBBBBB"
+                app:strokeColor="#555555"
+                android:layout_marginTop="16dp"
+                android:icon="@android:drawable/ic_menu_save" 
+                app:iconTint="#BBBBBB"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
